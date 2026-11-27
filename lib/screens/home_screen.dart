@@ -12,6 +12,7 @@ import '../widgets/brand.dart';
 import '../widgets/error_view.dart';
 import '../widgets/sample_picker_sheet.dart';
 import '../widgets/test_gemini_card.dart';
+import 'expenses_screen.dart';
 import 'review_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -85,6 +86,14 @@ class HomeScreen extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(width: 4),
+          IconButton.filledTonal(
+            tooltip: 'Saved expenses',
+            icon: const Icon(Icons.receipt_long),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const ExpensesScreen())),
           ),
           const SizedBox(width: 12),
         ],

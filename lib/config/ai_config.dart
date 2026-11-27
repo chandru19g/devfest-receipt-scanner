@@ -12,7 +12,7 @@ const geminiModel = 'gemini-3.5-flash-lite';
 const geminiTimeout = Duration(seconds: 20);
 
 /// Shows the "Test Gemini" card on the home screen (used in steps 1 and 2).
-const showTestGeminiCard = true;
+const showTestGeminiCard = false;
 
 /// Step 4: App Check. Keep this false during the codelab.
 ///
