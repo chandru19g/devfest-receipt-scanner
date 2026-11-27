@@ -1,0 +1,12 @@
+{
+  "hello": "Vanakkam, DevFest Coimbatore! Let's build something amazing with Gemini today. (demo answer)",
+  "describe": {
+    "cafe_bill": "Shop: Bean & Brew Cafe, Coimbatore\nDate: 05/11/2026\nAmount paid: Rs. 315.00 (grand total, including 2.5% CGST and 2.5% SGST)\nPurchase: coffee and snacks at a café (2 filter coffees, a masala dosa, 2 veg puffs).",
+    "supermarket_bill": "Shop: Kovai Fresh Mart, Coimbatore\nDate: 14-11-2026\nAmount paid: Rs. 1,846.40 (net amount after a Rs. 50 discount and GST)\nPurchase: weekly groceries such as rice, dal, oil, milk, vegetables and household items (16 items).",
+    "restaurant_bill": "Shop: Spice Route Kitchen, RS Puram, Coimbatore\nDate: 21/11/2026\nAmount paid: Rs. 1,367.00 (grand total including a 5% service charge, GST and round-off)\nPurchase: dinner for 4 at a restaurant.",
+    "fuel_receipt": "Shop: Sunrise Fuels, Coimbatore\nDate: 28/11/2026\nAmount paid: Rs. 1000.00 (cash)\nPurchase: 9.72 litres of petrol at Rs. 102.85 per litre.",
+    "faded_thermal": "Shop: Green Cross Pharmacy, Gandhipuram, Coimbatore\nDate: 02/11/2026 (faded, please check)\nAmount paid: Rs. 286.50 (net payable)\nPurchase: medicines such as paracetamol, ORS and cough syrup.",
+    "not_a_receipt": "This is not a receipt. It's an illustration of a small house with a red roof, a tree and green hills under a sunny blue sky.",
+    "generic": "This looks like a receipt, but this is demo mode, so this is a saved example answer rather than a real reading of your photo. Switch demo mode off to ask Gemini about your own photo."
+  }
+}
