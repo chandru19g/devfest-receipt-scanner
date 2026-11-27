@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'app.dart';
 import 'config/ai_config.dart';
 import 'config/firebase_status.dart';
+import 'firebase_options.dart';
 import 'utils/app_log.dart';
 
 Future<void> main() async {
@@ -34,7 +35,8 @@ Future<void> main() async {
 
 /// Connects the app to your Firebase project.
 Future<void> setUpFirebase() async {
-  // TODO(step-1): Connect to Firebase with Firebase.initializeApp(...).
+  // Step 1: connect to Firebase, using the config from `flutterfire configure`.
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // App Check stays off unless you set useAppCheck in lib/config/ai_config.dart.
   // Web also needs a reCAPTCHA Enterprise site key.

@@ -1,3 +1,6 @@
+import 'package:firebase_ai/firebase_ai.dart';
+
+import '../config/ai_config.dart';
 import '../models/expense_draft.dart';
 import '../models/receipt_image.dart';
 import 'receipt_parser.dart';
@@ -19,14 +22,15 @@ import 'receipt_parser.dart';
 
 /// Reads receipts with Gemini, through Firebase AI Logic.
 class GeminiReceiptParser implements ReceiptParser {
-  // TODO(step-1): Create the Gemini model (_model).
+  // Step 1: a model for plain-text answers.
+  late final _model = FirebaseAI.googleAI().generativeModel(model: geminiModel);
 
   // TODO(step-3): Create a model that must answer with JSON (_receiptModel).
 
   @override
   Future<String> sayHello() async {
-    // TODO(step-1): Send helloPrompt to Gemini and return its text.
-    throw UnimplementedError('Complete step 1 to unlock this.');
+    final response = await _model.generateContent([Content.text(helloPrompt)]);
+    return response.text ?? '(no answer)';
   }
 
   @override
