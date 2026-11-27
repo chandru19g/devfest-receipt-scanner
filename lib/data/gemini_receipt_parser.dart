@@ -35,8 +35,13 @@ class GeminiReceiptParser implements ReceiptParser {
 
   @override
   Future<String> describeReceipt(ReceiptImage image) async {
-    // TODO(step-2): Send the image with describeReceiptPrompt, return the text.
-    throw UnimplementedError('Complete step 2 to unlock this.');
+    final response = await _model.generateContent([
+      Content.multi([
+        TextPart(describeReceiptPrompt),
+        InlineDataPart('image/jpeg', image.bytes),
+      ]),
+    ]);
+    return response.text ?? '(no answer)';
   }
 
   @override
