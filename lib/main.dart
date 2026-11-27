@@ -1,3 +1,4 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,14 @@ Future<void> setUpFirebase() async {
   // Web also needs a reCAPTCHA Enterprise site key.
   if (!useAppCheck || (kIsWeb && recaptchaEnterpriseSiteKey.isEmpty)) return;
 
-  // TODO(step-4): Turn on App Check with the debug providers.
+  // Step 4: App Check proves requests come from your app, not a stolen key.
+  await FirebaseAppCheck.instance.activate(
+    providerAndroid: const AndroidDebugProvider(),
+    providerApple: const AppleDebugProvider(),
+    providerWeb: kIsWeb
+        ? ReCaptchaEnterpriseProvider(recaptchaEnterpriseSiteKey)
+        : null,
+  );
 }
 
 /// Says in the logs whether Firebase and App Check are set up.

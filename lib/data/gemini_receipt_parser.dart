@@ -4,6 +4,7 @@ import '../config/ai_config.dart';
 import '../models/expense_category.dart';
 import '../models/expense_draft.dart';
 import '../models/receipt_image.dart';
+import '../models/scan_error.dart';
 import 'receipt_parser.dart';
 
 /// Step 3: the exact shape of JSON we want back from Gemini.
@@ -54,13 +55,20 @@ class GeminiReceiptParser implements ReceiptParser {
 
   @override
   Future<ExpenseDraft> parseReceipt(ReceiptImage image) async {
-    // TODO(step-4): Add a timeout, friendly errors and the isReceipt check.
-    final response = await _receiptModel.generateContent([
-      Content.multi([
-        TextPart(parseReceiptPrompt),
-        InlineDataPart('image/jpeg', image.bytes),
-      ]),
-    ]);
-    return ExpenseDraft.fromGeminiText(response.text);
+    try {
+      final response = await _receiptModel
+          .generateContent([
+            Content.multi([
+              TextPart(parseReceiptPrompt),
+              InlineDataPart('image/jpeg', image.bytes),
+            ]),
+          ])
+          .timeout(geminiTimeout);
+      final draft = ExpenseDraft.fromGeminiText(response.text);
+      if (!draft.isReceipt) throw const ScanError(ScanErrorType.notAReceipt);
+      return draft;
+    } catch (error) {
+      throw ScanError.fromException(error);
+    }
   }
 }
