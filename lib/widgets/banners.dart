@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A small coloured strip with an icon and a message.
 class InfoBanner extends StatelessWidget {
