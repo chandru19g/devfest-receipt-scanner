@@ -193,8 +193,6 @@ assets/receipts/                 Six fictional sample receipts
 assets/demo_responses/           Saved Gemini answers for demo mode
 tool/setup_demo.dart             Placeholder Firebase config
 tool/generate_receipts/          Script that drew the sample receipts
-tool/sync_branches.sh            Maintainers: rebuild the branch chain
-tool/check_codelab.dart          Maintainers: check CODELAB.md matches the branches
 ```
 
 The sample receipts are fictional: the shops, addresses and GST numbers are
