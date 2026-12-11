@@ -15,9 +15,6 @@ filled-in expense form.
 | [Step 4: Ship it safely](#step-4-ship-it-safely) | 10 min | `step-4` |
 | [Wrap-up](#wrap-up) | 3 min | `final` |
 
-Each step has a **🎤 What to say** box. These are the presenter notes, and
-they also explain the "why" if you're following along at home.
-
 ---
 
 ## Before you start
@@ -41,19 +38,6 @@ Look around the app:
 
 > **Everyone without a Firebase project:** keep demo mode on. You'll type the
 > same code, and the app shows saved answers instead of live ones.
-
-> **🎤 What to say**
-> - "Everything you see is already built: screens, state, demo mode. You'll
->   only write the Gemini code, about 60 lines in total."
-> - "We use **Firebase AI Logic**. It lets a mobile or web app call Gemini
->   directly, without writing your own server. The Gemini API key stays on
->   Firebase's servers, never in your app."
-> - "We use the **Gemini Developer API's free tier**: no credit card."
-> - What's a Cubit (30 seconds): "A Cubit holds one piece of state. The UI
->   calls a method, the Cubit emits a new state, and `BlocBuilder` widgets
->   redraw. They're all written; you won't touch them."
-> - "Fall behind? `git checkout -f step-N` jumps to that step. Your Firebase
->   config survives."
 
 ---
 
@@ -129,17 +113,6 @@ Gemini. Tap it again and the wording changes. In the terminal, a line like
 >   [TROUBLESHOOTING.md](TROUBLESHOOTING.md#app-check-401-unauthenticated).
 > - Anything else: switch demo mode on and keep going.
 
-> **🎤 What to say**
-> - "`Firebase.initializeApp` reads the config `flutterfire configure` wrote.
->   That file is in `.gitignore`, so it's never committed."
-> - "`FirebaseAI.googleAI()` means: use the Gemini Developer API. Swap in
->   `FirebaseAI.vertexAI()` later for the paid Vertex AI backend."
-> - "The model name lives in `ai_config.dart`. We use
->   `gemini-3.5-flash-lite`: fast, cheap and on the free tier."
-> - "`generateContent` takes a list of `Content`. Here it's one piece of
->   text: the prompt."
-> - "Every response is different. That's a language model, not a database."
-
 ---
 
 ## Step 2: Show Gemini the receipt
@@ -180,14 +153,6 @@ receipt.
 > - "Describe image" is greyed out: pick a receipt first.
 > - The answer ends with "(demo answer)" or "this is demo mode": demo mode is
 >   still on. Switch it off.
-
-> **🎤 What to say**
-> - "`Content.multi` sends several parts in one message: our instructions as
->   `TextPart`, and the photo as `InlineDataPart` with its MIME type."
-> - "The app shrinks photos to at most 1280 pixels on the longest side before sending. That's
->   faster on venue Wi-Fi and uses fewer tokens."
-> - "This answer is great for a human, but useless for a form. Is the total
->   '315', 'Rs. 315.00' or 'three hundred fifteen'? Next step fixes that."
 
 ---
 
@@ -288,21 +253,6 @@ form. That's a bug we fix in step 4. (In demo mode you already get the
 >   shape. Check `responseMimeType` is exactly `'application/json'` and
 >   `responseSchema` is `receiptSchema`.
 
-> **🎤 What to say**
-> - "This is the most useful trick in the whole session: **structured
->   output**. We give Gemini a schema, and it must answer with JSON in exactly
->   that shape."
-> - "`enumString` means category can only be one of our eight labels. No
->   'Food/Beverages', no 'Snacks'. Gemini can't make one up."
-> - "The **system instruction** is the model's standing orders. Open
->   `receiptSystemInstruction` in `ai_config.dart`: it teaches Indian receipt
->   rules, like CGST and SGST, 'Grand Total' vs subtotal, and day-first
->   dates."
-> - "We ask for a **confidence** score, and the UI warns when it's low. AI
->   output should always be reviewable by a human."
-> - "`ExpenseDraft.fromGeminiText` is the only place that trusts Gemini's
->   JSON, and it has unit tests for good, partial and garbage input."
-
 ---
 
 ## Step 4: Ship it safely
@@ -387,24 +337,6 @@ Hot restart (`R`).
 > - `kIsWeb` is red: `lib/main.dart` already imports
 >   `package:flutter/foundation.dart`. Check you didn't remove it.
 
-> **🎤 What to say**
-> - "Three lines make this production-ready: a **timeout** (venue Wi-Fi), a
->   **catch** that turns raw errors into friendly ones, and the **isReceipt**
->   check."
-> - "`ScanError.fromException` maps errors to messages people understand:
->   429 means 'busy, wait a minute', a timeout means 'check your network'.
->   Read it later in `lib/models/scan_error.dart`."
-> - "Why **App Check**? Firebase AI Logic keeps your API key on the server,
->   but anyone could copy your app's Firebase config and call Gemini on your
->   quota. App Check proves each request comes from *your* app on a real
->   device."
-> - "Today we use **debug providers**. In production, you register **Play
->   Integrity** (Android), **App Attest** or **DeviceCheck** (Apple) and
->   **reCAPTCHA Enterprise** (web)."
-> - "**Don't turn on enforcement in the console today.** Leave App Check on
->   Monitoring. Enforce only once every platform sends valid tokens, or your
->   app stops working."
-
 ### Trying App Check after the session (optional)
 
 1. Set `useAppCheck = true` in `lib/config/ai_config.dart` and hot restart.
@@ -430,8 +362,3 @@ You've built an app that:
 `git checkout -f final` adds a saved-expenses screen. For more ideas, see
 [Next ideas](README.md#next-ideas) in the README.
 
-> **🎤 What to say**
-> - "The pattern is the same for any document: invoices, ID cards, menus,
->   prescriptions. Image in, schema out, human reviews."
-> - "The repo stays up. Every step is a branch, so you can redo it at home."
-> - "Please share what you build, and tag GDG Coimbatore!"
